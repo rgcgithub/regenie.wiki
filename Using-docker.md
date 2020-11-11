@@ -40,7 +40,7 @@ docker pull docker.pkg.github.com/rgcgithub/regenie/regenie:v1.0.6.7.gz
 
 Sample regenie commands are included in the script 'test/test_docker.sh' in the Regenie source directory. To run these, you can use
 ```
-make docker-test
+make docker-test ## Add 'HAS_BOOST_IOSTREAM=1' and/or 'STATIC=1 MKLROOT=/root/' if compiled with Boost Iostream/Intel MKL
 ```
 
 If no issues are encountered, you should see a template command for running Regenie with docker at the end
