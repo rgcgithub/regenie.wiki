@@ -4,9 +4,11 @@ First, you need to install docker on your computing system. Here are some guides
 * Ubuntu: https://www.hostinger.com/tutorials/install-docker-on-ubuntu/
 * Mac OSX: https://docs.docker.com/docker-for-mac/install/
 
-# Create Regenie image
+# Obtaining Regenie image
 
-Once you have docker installed and running, you can use the following command to build the Regenie docker image
+## Building image using DockerFile
+
+Once you have docker installed and running, you can use the following command to build the image which uses the DockerFiles in the Github repository.
 
 ```
 git clone https://github.com/rgcgithub/regenie
@@ -18,6 +20,10 @@ This will build the Regenie docker image and you can check the list of available
 ```
 docker image ls
 ```
+
+## Pulling image from Github 
+
+Alternatively, you can pull the image from the Github repository. You will first need to authenticate to GitHub Container Registry using your Github personal access token, which can be obtained [following these instructions](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token).
 
 # Running example commands
 
