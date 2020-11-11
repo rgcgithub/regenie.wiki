@@ -25,6 +25,17 @@ docker image ls
 
 Alternatively, you can pull the image from the Github repository. You will first need to authenticate to GitHub Container Registry using your Github personal access token, which can be obtained [following these instructions](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token).
 
+Once you have the token which we assume is saved in the file 'GH_TOKEN.txt'), you can authenticate using
+```
+cat GH_TOKEN.txt | docker login ghcr.io -u USERNAME --password-stdin
+```
+where `USERNAME` corresponds to your GitHub username.
+
+Finally, you can pull the image (located [here](https://github.com/rgcgithub?tab=packages&repo_name=regenie)) using
+```
+docker pull docker.pkg.github.com/rgcgithub/regenie/regenie:v1.0.6.7.gz
+```
+
 # Running example commands
 
 Sample regenie commands are included in the script 'test/test_docker.sh' in the Regenie source directory. To run these, you can use
