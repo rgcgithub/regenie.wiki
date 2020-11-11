@@ -11,6 +11,7 @@ First, you need to install docker on your computing system. Here are some guides
 Once you have docker installed and running, you can use the following command to build the image which uses the DockerFiles in the Github repository.
 
 ```
+cd /src/
 git clone https://github.com/rgcgithub/regenie
 cd regenie
 make docker-build ## Add 'HAS_BOOST_IOSTREAM=1' and/or 'STATIC=1 MKLROOT=/root/' to compile with Boost Iostream/Intel MKL
@@ -46,4 +47,20 @@ make docker-test ## Add 'HAS_BOOST_IOSTREAM=1' and/or 'STATIC=1 MKLROOT=/root/' 
 If no issues are encountered, you should see a template command for running Regenie with docker at the end
 ```
 docker run -v $(MOUNT_DIR):/docker/ regenie:v1.0.6.7 regenie ...
+```
+where $(MOUNT_DIR) is the folder on the machine which is mounted to the docker container (multiple mount points can be used).
+
+For example:
+```
+docker run -v /src/regenie/:/docker/ regenie:v1.0.6.7 regenie \
+--step 1 \
+--bed /docker/example/example \
+--exclude /docker/example/snplist_rm.txt \
+--covarFile /docker/example/covariates.txt${fsuf} \
+--phenoFile /docker/example/phenotype_bin.txt${fsuf} \
+--remove /docker/example/fid_iid_to_remove.txt \
+--bsize 100 \
+--bt \
+--lowmem \
+--out /docker/test/fit_bin_out
 ```
