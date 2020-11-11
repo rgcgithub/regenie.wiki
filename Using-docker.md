@@ -46,9 +46,9 @@ make docker-test ## Add 'HAS_BOOST_IOSTREAM=1' and/or 'STATIC=1 MKLROOT=/root/' 
 
 If no issues are encountered, you should see a template command for running Regenie with docker at the end
 ```
-docker run -v $(MOUNT_DIR):/docker/ regenie:v1.0.6.7 regenie ...
+docker run -v <host_path>:<mount_path> regenie:v1.0.6.7.gz regenie <command_options>
 ```
-where $(MOUNT_DIR) is the folder (use absolute path) on the machine which is mounted to the docker container (multiple mount points can be used).
+where <host_path> is the folder (use absolute path) on the machine which is mounted to the docker container (multiple mount points can be used) and <mount_path> is the folder where it is mounted in the container.
 
 For example, a command running Regenie step 1 is:
 ```
