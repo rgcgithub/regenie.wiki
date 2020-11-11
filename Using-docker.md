@@ -48,7 +48,7 @@ If no issues are encountered, you should see a template command for running Rege
 ```
 docker run -v $(MOUNT_DIR):/docker/ regenie:v1.0.6.7 regenie ...
 ```
-where $(MOUNT_DIR) is the folder on the machine which is mounted to the docker container (multiple mount points can be used).
+where $(MOUNT_DIR) is the folder (use absolute path) on the machine which is mounted to the docker container (multiple mount points can be used).
 
 For example:
 ```
