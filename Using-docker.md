@@ -13,7 +13,7 @@ Once you have docker installed and running, you can use the following command to
 ```
 git clone https://github.com/rgcgithub/regenie
 cd regenie
-make docker-build ## Add 'HAS_BOOST_IOSTREAM=1' and/or 'MKLROOT=/root/' to compile with Boost Iostream/Intel MKL
+make docker-build ## Add 'HAS_BOOST_IOSTREAM=1' and/or 'STATIC=1 MKLROOT=/root/' to compile with Boost Iostream/Intel MKL
 ```
 
 This will build the Regenie docker image and you can check the list of available images using
