@@ -50,7 +50,7 @@ docker run -v $(MOUNT_DIR):/docker/ regenie:v1.0.6.7 regenie ...
 ```
 where $(MOUNT_DIR) is the folder (use absolute path) on the machine which is mounted to the docker container (multiple mount points can be used).
 
-For example:
+For example, a command running Regenie step 1 is:
 ```
 docker run -v /src/regenie/:/docker/ regenie:v1.0.6.7 regenie \
 --step 1 \
