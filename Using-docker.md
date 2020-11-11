@@ -25,7 +25,7 @@ docker image ls
 
 Alternatively, you can pull the image from the Github repository. You will first need to authenticate to GitHub Container Registry using your Github personal access token, which can be obtained [following these instructions](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token).
 
-Once you have the token which we assume is saved in the file 'GH_TOKEN.txt'), you can authenticate using
+Once you have the token which we assume is saved in the file 'GH_TOKEN.txt', you can authenticate using
 ```
 cat GH_TOKEN.txt | docker login ghcr.io -u USERNAME --password-stdin
 ```
