@@ -34,7 +34,7 @@ where `USERNAME` corresponds to your GitHub username.
 
 Finally, you can pull the image (located [here](https://github.com/rgcgithub?tab=packages&repo_name=regenie)) using for example
 ```
-docker pull docker.pkg.github.com/rgcgithub/regenie/regenie:v1.0.6.7
+docker pull docker.pkg.github.com/rgcgithub/regenie/regenie:v1.0.6.7.gz
 ```
 
 # Running example commands
@@ -46,13 +46,13 @@ make docker-test ## Add 'HAS_BOOST_IOSTREAM=1' and/or 'STATIC=1 MKLROOT=/root/' 
 
 If no issues are encountered, you should see a template command for running Regenie with docker at the end
 ```
-docker run -v <host_path>:<mount_path> regenie:v1.0.6.7 regenie <command_options>
+docker run -v <host_path>:<mount_path> regenie:v1.0.6.7.gz regenie <command_options>
 ```
 where <host_path> is the folder (use absolute path) on the machine which is mounted to the docker container (multiple mount points can be used) and <mount_path> is the folder where it is mounted in the container.
 
 For example, a command running Regenie step 1 is:
 ```
-docker run -v /src/regenie/:/docker/ regenie:v1.0.6.7 regenie \
+docker run -v /src/regenie/:/docker/ regenie:v1.0.6.7.gz regenie \
 --step 1 \
 --bed /docker/example/example \
 --exclude /docker/example/snplist_rm.txt \
