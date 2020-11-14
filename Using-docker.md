@@ -32,9 +32,9 @@ cat GH_TOKEN.txt | docker login ghcr.io -u USERNAME --password-stdin
 ```
 where `USERNAME` corresponds to your GitHub username.
 
-Finally, you can pull the image (located [here](https://github.com/rgcgithub?tab=packages&repo_name=regenie)) using
+Finally, you can pull the image (located [here](https://github.com/rgcgithub?tab=packages&repo_name=regenie)) using for example
 ```
-docker pull docker.pkg.github.com/rgcgithub/regenie/regenie:v1.0.6.7.gz
+docker pull docker.pkg.github.com/rgcgithub/regenie/regenie:vXXX
 ```
 
 # Running example commands
