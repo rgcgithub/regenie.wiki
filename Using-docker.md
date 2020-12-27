@@ -56,8 +56,8 @@ docker run -v /src/regenie/:/docker/ regenie:v1.0.6.7.gz regenie \
 --step 1 \
 --bed /docker/example/example \
 --exclude /docker/example/snplist_rm.txt \
---covarFile /docker/example/covariates.txt${fsuf} \
---phenoFile /docker/example/phenotype_bin.txt${fsuf} \
+--covarFile /docker/example/covariates.txt \
+--phenoFile /docker/example/phenotype_bin.txt \
 --remove /docker/example/fid_iid_to_remove.txt \
 --bsize 100 \
 --bt \
