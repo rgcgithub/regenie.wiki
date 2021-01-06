@@ -64,4 +64,4 @@ docker run -v /src/regenie/:/docker/ regenie:v1.0.6.7.gz regenie \
 --lowmem \
 --out /docker/test/fit_bin_out
 ```
-This will output files for Step 1 of Regenie with prefix `/src/regenie/test/fit_bin_out*`
+This will output files from Step 1 of Regenie with prefix `/src/regenie/test/fit_bin_out*`
