@@ -1,16 +1,16 @@
 ## Overview
 
 Starting from Regenie v1.0.7, we have enabled the option to run the level 0 models in Step 1 of **regenie** over multiple machines. More precisely, each machine will only process a subset of the genotype blocks at level 0. 
-This tutorial gives an example of this feature using example data in the `example/` folder of the **regenie** source directory. 
+This tutorial gives an example of this feature using data in the `example/` folder of the **regenie** source directory. The dataset has 2 binary phenotypes which will both be analyzed in **regenie**.
 
 The implementation proceeds in 3 stages:
  * Stage 1 : use `--split-l0` to create a master file which will inform **regenie** on how to split the genotype data into blocks 
- * Stage 2 : use `--run-l0` to run the level 0 models in parallel (over genotype blocks) on multiple machines
- * Stage 3 : use `--run-l1` to finish the whole genome regression step using all of the level 0 predictions
+ * Stage 2 : use `--run-l0` to run the level 0 models in parallel (over genotype blocks)
+ * Stage 3 : use `--run-l1` to finish the whole genome regression step using all of the resulting level 0 predictions
 
 ### Stage 1 `--split-l0`
 
-In the following command, we only need to specify a file output prefix `/src/test/fit_bin_parallel`, which will be used to create a master file, as well as the number of jobs `4` to run the level 0 models.
+In the following command, we only need to specify a file prefix `/src/test/fit_bin_parallel`, which will be used to create a master file, as well as the number of jobs `4` to run the level 0 models.
 
 ```
 regenie \
@@ -23,13 +23,14 @@ regenie \
   --bsize 100 \
   --bt \
   --gz \
-  --split-l0 /src/test/fit_bin_parallel,4 \
-  --out /src/test/fit_bin_l0
+  --out /src/test/fit_bin_l0 \
+  --split-l0 /src/test/fit_bin_parallel,4
 ```
 
-The master file created `/src/test/fit_bin_parallel.master` contains a row for each job in addition to a header row. Hence, the one from the example above contains 5 rows.
+The master file created `/src/test/fit_bin_parallel.master` contains a row for each job in addition to a header row. Hence, the master file outputted from the example above contains 5 rows.
 
-There are 3 columns which consist of the starting block for the job, the number of blocks to run and the file prefix which will be used when writing the level 0 predictions to disk.
+There are 3 columns which consist of the starting block for the job, the number of blocks to run and the file prefix which will be used when writing the level 0 predictions to disk. 
+
 ```
 cat /src/test/fit_bin_parallel.master
 
@@ -42,8 +43,8 @@ START NBLOCKS PREFIX
 
 ### Stage 2 `--run-l0`
 
-We will now run the level 0 models on multiple machines (here we will use a for loop to illustrate how it can be setup).
-We now specify the master file as the argument to `--run-l0` as well as the job number (here using bash variable $job).
+We now run the level 0 models on multiple machines (here we will use a for loop to illustrate how it can be setup).
+In **regenie**, we specify the master file as well as the job number (in 1-4).
 
 ```
 for job in {1..4}; do
@@ -58,13 +59,13 @@ regenie \
   --bsize 100 \
   --bt \
   --gz \
-  --run-l0 /src/test/fit_bin_parallel.master,$job \
-  --out /src/test/fit_bin_l0
+  --out /src/test/fit_bin_l0 \
+  --run-l0 /src/test/fit_bin_parallel.master,$job
 
 done
 ```
 
-This will create 4 set of files (separate files per trait) which contain the level 0 predictions and where the file prefix corresponds to the one set in the master file.
+This will create 4 set of files (separate files per trait) which contain the level 0 predictions. Note that the file prefix corresponds to that written in the master file.
 
 ```
 ls /src/test/fit_bin_parallel_chunk*
@@ -81,7 +82,7 @@ ls /src/test/fit_bin_parallel_chunk*
 
 ### Stage 3 `--run-l1`
 
-We now run the level 1 models, using the master file to identify the location of the level 0 predictions.
+We now run the level 1 models where we specify the master file which will be used to retrieve the files containing the level 0 predictions.
 
 ```
 regenie \
@@ -94,11 +95,12 @@ regenie \
   --bsize 100 \
   --bt \
   --gz \
-  --run-l1 /src/test/fit_bin_parallel.master \
-  --out /src/test/fit_bin_l1
+  --out /src/test/fit_bin_l1 \
+  --run-l1 /src/test/fit_bin_parallel.master
 ```
 
-This will generate the LOCO PRS needed for step 2. By default, the level 0 prediction files will be deleted at the end of step 1 (the master file is not deleted). If you want to keep these files, you can use `--keep-l0`.
+This will generate the LOCO PRS needed for Step 2 of **regenie** (for each trait), where the file name will be determined by the `--out` argument. 
+By default, the level 0 prediction files are deleted at the end of Step 1 (but the master file is **not** deleted). If you want to keep these files, you can use `--keep-l0`.
 
 ```
 ls /src/test/fit_bin_l1*
