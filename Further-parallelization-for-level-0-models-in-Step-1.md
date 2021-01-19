@@ -50,6 +50,7 @@ We now run the level 0 models across the genotype blocks.
 With this new feature, you can split this step across multiple machines (e.g. using a computing cluster).
 You will need to pass both the master file as well as the job number when running **regenie**.
 Note that the files are assumed to be written to the same directory path (in this example `/src/test/`) so you will need to make sure it exists on all machines (this is trivial if the path is a shared directory on AWS S3 for example). 
+Also, the same genotype file that was used at Stage 1 will need to be used for each job.
 
 In our example, we will use a for loop to illustrate how it can be setup. We specify both the master file as well as the job number (in 1-4).
 
