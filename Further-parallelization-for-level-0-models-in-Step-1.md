@@ -8,8 +8,6 @@ The implementation proceeds in 3 stages:
  * Stage 2 : use `--run-l0` to run the level 0 models in parallel (over genotype blocks)
  * Stage 3 : use `--run-l1` to finish the whole genome regression step using all of the resulting level 0 predictions
 
-Here is a diagram to illustrate this
-
 
 ### Stage 1 `--split-l0`
 
