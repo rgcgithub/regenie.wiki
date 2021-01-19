@@ -11,7 +11,7 @@ The implementation proceeds in 3 stages:
 
 ### Stage 1 `--split-l0`
 
-In the following command, we only need to specify a file prefix `/src/test/fit_bin_parallel`, which will be used to create a master file, as well as the number of jobs `4` to run the level 0 models. 
+In the following command, we only need to specify a file prefix `/src/test/fit_bin_parallel`, which will be used to create a master file (it will set the prefix of the level 0 prediction files), as well as the number of jobs `4` to run the level 0 models. 
 
 In practice, the number of jobs can be determined based on how many machines are available to the user (note that it cannot be greater than the total number of genotype blocks; if greater, it will be set to the number of genotype blocks).
 
