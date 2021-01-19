@@ -8,9 +8,14 @@ The implementation proceeds in 3 stages:
  * Stage 2 : use `--run-l0` to run the level 0 models in parallel (over genotype blocks)
  * Stage 3 : use `--run-l1` to finish the whole genome regression step using all of the resulting level 0 predictions
 
+Here is a diagram to illustrate this
+
+
 ### Stage 1 `--split-l0`
 
-In the following command, we only need to specify a file prefix `/src/test/fit_bin_parallel`, which will be used to create a master file, as well as the number of jobs `4` to run the level 0 models.
+In the following command, we only need to specify a file prefix `/src/test/fit_bin_parallel`, which will be used to create a master file, as well as the number of jobs `4` to run the level 0 models. 
+
+In practice, the number of jobs can be determined based on how many machines are available to the user (note that it cannot be greater than the total number of genotype blocks; if greater, it will be set to the number of genotype blocks).
 
 ```
 regenie \
@@ -43,8 +48,12 @@ START NBLOCKS PREFIX
 
 ### Stage 2 `--run-l0`
 
-We now run the level 0 models on multiple machines (here we will use a for loop to illustrate how it can be setup).
-In **regenie**, we specify the master file as well as the job number (in 1-4).
+We now run the level 0 models across the genotype blocks. 
+With this new feature, you can split this step across multiple machines (e.g. using a computing cluster).
+You will need to pass both the master file as well as the job number when running **regenie**.
+Note that the files are assumed to be written to the same directory path (in this example `/src/test/`) so you will need to make sure it exists on all machines (this is trivial if the path is a shared directory on AWS S3 for example). 
+
+In our example, we will use a for loop to illustrate how it can be setup. We specify both the master file as well as the job number (in 1-4).
 
 ```
 for job in {1..4}; do
