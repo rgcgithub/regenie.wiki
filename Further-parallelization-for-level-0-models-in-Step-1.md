@@ -52,7 +52,7 @@ You will need to pass both the master file as well as the job number when runnin
 Note that the files are assumed to be written to the same directory path (in this example `/src/test/`) so you will need to make sure it exists on all machines (this is trivial if the path is a shared directory on AWS S3 for example). 
 Also, **the same input genotype file that was used at Stage 1 will need to be used for each job**.
 
-In our example, we will use a for loop to illustrate how it can be setup. We specify both the master file as well as the job number (in 1-4).
+In our example, we will use a for loop to illustrate how it can be setup. We specify both the master file as well as the job number (in 1-4) in the **regenie** command.
 
 ```
 for job in {1..4}; do
