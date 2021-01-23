@@ -77,7 +77,7 @@ for job in $(seq 1 $njobs); do
 
   $base_command \
     --bed /src/example/example \
-    --out /src/test/fit_bin_l0 \
+    --out /src/test/fit_bin_l0_$job \
     --run-l0 /src/test/fit_bin_parallel.master,$job
 
 done
