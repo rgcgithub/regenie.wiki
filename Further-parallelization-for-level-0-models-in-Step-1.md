@@ -8,54 +8,77 @@ The implementation proceeds in 3 stages:
  * Stage 2 : use `--run-l0` to run the level 0 models in parallel (over genotype blocks)
  * Stage 3 : use `--run-l1` to finish the whole genome regression step using all of the resulting level 0 predictions
 
-
-### Stage 1 `--split-l0`
-
-In the following command, we only need to specify a file prefix `/src/test/fit_bin_parallel`, which will be used to create a master file (it will set the prefix of the level 0 prediction files), as well as the number of jobs `4` to run the level 0 models. 
-
-In practice, the number of jobs can be determined based on how many machines are available to the user (note that it cannot be greater than the total number of genotype blocks; if greater, it will be set to the number of genotype blocks).
-
+We will start from the following command in all stages 
 ```
-regenie \
+base_command="regenie \
   --step 1 \
-  --bed /src/example/example \
-  --exclude /src/example/snplist_rm.txt \
+  --bt \
+  --loocv \
   --covarFile /src/example/covariates.txt.gz \
   --phenoFile /src/example/phenotype_bin.txt.gz \
   --remove /src/example/fid_iid_to_remove.txt \
   --bsize 100 \
-  --bt \
-  --gz \
+  --gz"
+```
+
+### Stage 1 `--split-l0`
+
+We only specify a file prefix `/src/test/fit_bin_parallel`, which will be used to create a master file (it will also set the prefix of the level 0 prediction files), as well as the number of jobs <img src="https://latex.codecogs.com/gif.latex?K=4"/> to run the level 0 models. 
+
+In practice, <img src="https://latex.codecogs.com/gif.latex?K"/> can be determined based on how many machines are available to the user (note that it cannot be greater than the total number of genotype blocks; if greater, it will be set to the number of genotype blocks).
+
+Note in this example, we specify variants in the genotype file to ignore for Step 1 (using `--exclude`; this is optional).
+```
+$base_command \
+  --bed /src/example/example \
+  --exclude /src/example/snplist_rm.txt \
   --out /src/test/fit_bin_l0 \
   --split-l0 /src/test/fit_bin_parallel,4
 ```
 
-The master file created `/src/test/fit_bin_parallel.master` contains a row for each job in addition to a header row. Hence, the master file outputted from the example above contains 5 rows.
+The master file created `/src/test/fit_bin_parallel.master` contains a header line with the block size, followed by <img src="https://latex.codecogs.com/gif.latex?K"/> rows (i.e. one for each job). Hence, the master file outputted from the example above contains 5 rows.
 
-There are 3 columns which consist of the starting block for the job, the number of blocks to run and the file prefix which will be used when writing the level 0 predictions to disk. 
+It has 3 columns which consist of a file prefix which will be used when writing the level 0 predictions to disk, the number of blocks to run and the number of variants in the blocks. 
 
 ```
 cat /src/test/fit_bin_parallel.master
 
-START NBLOCKS PREFIX
-0 3 /src/test/fit_bin_parallel_chunk0
-3 3 /src/test/fit_bin_parallel_chunk1
-6 2 /src/test/fit_bin_parallel_chunk2
-8 2 /src/test/fit_bin_parallel_chunk3
+100
+/src/test/fit_bin_parallel_job1 3 XX
+/src/test/fit_bin_parallel_job2 3 XX
+/src/test/fit_bin_parallel_job3 2 XX
+/src/test/fit_bin_parallel_job4 2 XX
 ```
+
+Additionally, <img src="https://latex.codecogs.com/gif.latex?K"/> files are written which contain the list of variant IDs analyzed in each job. The prefix in the master file is used to create these files.
+
+```
+ls /src/test/fit_bin_parallel_job*
+
+/src/test/fit_bin_parallel_job1.snplist
+/src/test/fit_bin_parallel_job2.snplist
+/src/test/fit_bin_parallel_job3.snplist
+/src/test/fit_bin_parallel_job4.snplist
+``` 
 
 ### Stage 2 `--run-l0`
 
-We now run the level 0 models across the genotype blocks. 
-With this new feature, you can split this step across multiple machines (e.g. using a computing cluster).
-You will need to pass both the master file as well as the job number when running **regenie**.
-Note that the files are assumed to be written to the same directory path (in this example `/src/test/`) so you will need to make sure it exists on all machines (this is trivial if the path is a shared directory on AWS S3 for example). 
-Also, **the same input genotype file that was used at Stage 1 will need to be used for each job**.
+With this new Regenie version, you can run the level 0 models parallelizing  across <img src="https://latex.codecogs.com/gif.latex?K=4"/> machines (e.g. using a computing cluster).
+For each machine, you will need to copy both the master file as well as the corresponding variant list file (*.snplist). 
+Note that the files are assumed to be written to the same directory path (in this example `/src/test/`) so you will need to make sure the exists on all machines (this is trivial if the path is a shared directory on AWS S3 for example). 
+As for the genotype file, you can either copy the full genotype file on each machine or you can create a subset genotype file using the variant list files obtained for each job. 
 
-In our example, we will use a for loop to illustrate how it can be setup. We specify both the master file as well as the job number (in 1-4) in the **regenie** command.
+
+In our example, we will use a for loop to illustrate how it can be setup (so after the appropriate files have been transferred on each machine). We specify both the master file as well as the job number (in 1-<img src="https://latex.codecogs.com/gif.latex?K"/>) in the **regenie** command.
 
 ```
-for job in {1..4}; do
+njobs=4
+for job in $(seq 1 $njobs); do
+
+$base_command \
+  --bed /src/example/example \
+  --exclude /src/example/snplist_rm.txt \
+  --out /src/test/fit_bin_l0 \
 
 regenie \
   --step 1 \
