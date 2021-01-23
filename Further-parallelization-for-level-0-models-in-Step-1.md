@@ -75,10 +75,10 @@ In our example, we will use a for loop to illustrate how it can be setup (i.e. a
 ```
 for job in $(seq 1 $njobs); do
 
-$base_command \
-  --bed /src/example/example \
-  --out /src/test/fit_bin_l0 \
-  --run-l0 /src/test/fit_bin_parallel.master,$job
+  $base_command \
+    --bed /src/example/example \
+    --out /src/test/fit_bin_l0 \
+    --run-l0 /src/test/fit_bin_parallel.master,$job
 
 done
 ```
