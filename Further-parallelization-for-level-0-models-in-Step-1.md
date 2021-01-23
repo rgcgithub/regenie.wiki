@@ -54,12 +54,12 @@ cat /src/test/fit_bin_parallel.master
 Additionally, <img src="https://latex.codecogs.com/gif.latex?K"/> files are written which contain the list of variant IDs analyzed in each job. The prefix in the master file is used to create these files.
 
 ```
-ls /src/test/fit_bin_parallel_job*.snplist
+wc -l /src/test/fit_bin_parallel_job*.snplist
 
-/src/test/fit_bin_parallel_job1.snplist
-/src/test/fit_bin_parallel_job2.snplist
-/src/test/fit_bin_parallel_job3.snplist
-/src/test/fit_bin_parallel_job4.snplist
+300 /src/test/fit_bin_parallel_job1.snplist
+300 /src/test/fit_bin_parallel_job2.snplist
+200 /src/test/fit_bin_parallel_job3.snplist
+194 /src/test/fit_bin_parallel_job4.snplist
 ``` 
 
 ### Stage 2 `--run-l0`
