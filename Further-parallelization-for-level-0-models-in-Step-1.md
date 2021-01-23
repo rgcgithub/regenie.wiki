@@ -37,7 +37,7 @@ $base_command \
   --split-l0 /src/test/fit_bin_parallel,$njobs
 ```
 
-The master file created `/src/test/fit_bin_parallel.master` contains a header line with the block size, followed by <img src="https://latex.codecogs.com/gif.latex?K"/> rows (i.e. one for each job). Hence, the master file outputted from the example above contains 5 rows.
+The master file created `/src/test/fit_bin_parallel.master` contains a header line with the total number of analyzed variants and the block size, followed by <img src="https://latex.codecogs.com/gif.latex?K"/> rows (i.e. one for each job). Hence, the master file outputted from the example above contains 5 rows.
 
 It has 3 columns which consist of a file prefix which will be used when writing the level 0 predictions to disk, the number of blocks to run and the number of variants in the blocks. 
 
@@ -45,10 +45,10 @@ It has 3 columns which consist of a file prefix which will be used when writing 
 cat /src/test/fit_bin_parallel.master
 
 100
-/src/test/fit_bin_parallel_job1 3 XX
-/src/test/fit_bin_parallel_job2 3 XX
-/src/test/fit_bin_parallel_job3 2 XX
-/src/test/fit_bin_parallel_job4 2 XX
+/src/test/fit_bin_parallel_job1 3 300
+/src/test/fit_bin_parallel_job2 3 300
+/src/test/fit_bin_parallel_job3 2 200
+/src/test/fit_bin_parallel_job4 2 194
 ```
 
 Additionally, <img src="https://latex.codecogs.com/gif.latex?K"/> files are written which contain the list of variant IDs analyzed in each job. The prefix in the master file is used to create these files.
