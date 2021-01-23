@@ -8,8 +8,9 @@ The implementation proceeds in 3 stages:
  * Stage 2 : use `--run-l0` to run the level 0 models in parallel (over genotype blocks)
  * Stage 3 : use `--run-l1` to finish the whole genome regression step using all of the resulting level 0 predictions
 
-We will start from the following command in all stages 
+We will start from the following command in all stages where we will use 4 jobs to run level 0.
 ```
+njobs=4
 base_command="regenie \
   --step 1 \
   --bt \
@@ -33,7 +34,7 @@ $base_command \
   --bed /src/example/example \
   --exclude /src/example/snplist_rm.txt \
   --out /src/test/fit_bin_l0 \
-  --split-l0 /src/test/fit_bin_parallel,4
+  --split-l0 /src/test/fit_bin_parallel,$njobs
 ```
 
 The master file created `/src/test/fit_bin_parallel.master` contains a header line with the block size, followed by <img src="https://latex.codecogs.com/gif.latex?K"/> rows (i.e. one for each job). Hence, the master file outputted from the example above contains 5 rows.
@@ -53,7 +54,7 @@ cat /src/test/fit_bin_parallel.master
 Additionally, <img src="https://latex.codecogs.com/gif.latex?K"/> files are written which contain the list of variant IDs analyzed in each job. The prefix in the master file is used to create these files.
 
 ```
-ls /src/test/fit_bin_parallel_job*
+ls /src/test/fit_bin_parallel_job*.snplist
 
 /src/test/fit_bin_parallel_job1.snplist
 /src/test/fit_bin_parallel_job2.snplist
@@ -69,69 +70,47 @@ Note that the files are assumed to be written to the same directory path (in thi
 As for the genotype file, you can either copy the full genotype file on each machine or you can create a subset genotype file using the variant list files obtained for each job. 
 
 
-In our example, we will use a for loop to illustrate how it can be setup (so after the appropriate files have been transferred on each machine). We specify both the master file as well as the job number (in 1-<img src="https://latex.codecogs.com/gif.latex?K"/>) in the **regenie** command.
+In our example, we will use a for loop to illustrate how it can be setup (i.e. after the appropriate files have been transferred on each machine). We specify both the master file as well as the job number (in 1-<img src="https://latex.codecogs.com/gif.latex?K"/>) in the **regenie** command. *Note that we don't use `--exclude` anymore since a variant list is provided for each job*
 
 ```
-njobs=4
 for job in $(seq 1 $njobs); do
 
 $base_command \
   --bed /src/example/example \
-  --exclude /src/example/snplist_rm.txt \
-  --out /src/test/fit_bin_l0 \
-
-regenie \
-  --step 1 \
-  --bed /src/example/example \
-  --exclude /src/example/snplist_rm.txt \
-  --covarFile /src/example/covariates.txt.gz \
-  --phenoFile /src/example/phenotype_bin.txt.gz \
-  --remove /src/example/fid_iid_to_remove.txt \
-  --bsize 100 \
-  --bt \
-  --gz \
   --out /src/test/fit_bin_l0 \
   --run-l0 /src/test/fit_bin_parallel.master,$job
 
 done
 ```
 
-This will create 4 set of files (separate files per trait) which contain the level 0 predictions. Note that the file prefix corresponds to that written in the master file.
+This will create 4 sets of files (separate for each trait) which contain the level 0 predictions. Note that the file prefix corresponds to that written in the master file.
 
 ```
-ls /src/test/fit_bin_parallel_chunk*
+ls /src/test/fit_bin_parallel_job*l0*
 
-/src/test/fit_bin_parallel_chunk0_l0_Y1
-/src/test/fit_bin_parallel_chunk0_l0_Y2
-/src/test/fit_bin_parallel_chunk1_l0_Y1
-/src/test/fit_bin_parallel_chunk1_l0_Y2
-/src/test/fit_bin_parallel_chunk2_l0_Y1
-/src/test/fit_bin_parallel_chunk2_l0_Y2
-/src/test/fit_bin_parallel_chunk3_l0_Y1
-/src/test/fit_bin_parallel_chunk3_l0_Y2
+/src/test/fit_bin_parallel_job1_l0_Y1
+/src/test/fit_bin_parallel_job1_l0_Y2
+/src/test/fit_bin_parallel_job2_l0_Y1
+/src/test/fit_bin_parallel_job2_l0_Y2
+/src/test/fit_bin_parallel_job3_l0_Y1
+/src/test/fit_bin_parallel_job3_l0_Y2
+/src/test/fit_bin_parallel_job4_l0_Y1
+/src/test/fit_bin_parallel_job4_l0_Y2
 ```
 
 ### Stage 3 `--run-l1`
 
-We now run the level 1 models where we specify the master file which will be used to retrieve the files containing the level 0 predictions.
+We now run the level 1 models where we specify the master file which will be used to retrieve the files containing the level 0 predictions. *Note that the genotype file still has to be specified*
 
 ```
-regenie \
-  --step 1 \
+$base_command \
   --bed /src/example/example \
-  --exclude /src/example/snplist_rm.txt \
-  --covarFile /src/example/covariates.txt.gz \
-  --phenoFile /src/example/phenotype_bin.txt.gz \
-  --remove /src/example/fid_iid_to_remove.txt \
-  --bsize 100 \
-  --bt \
-  --gz \
   --out /src/test/fit_bin_l1 \
   --run-l1 /src/test/fit_bin_parallel.master
 ```
 
 This will generate the LOCO PRS needed for Step 2 of **regenie** (for each trait), where the file name will be determined by the `--out` argument. 
-By default, the level 0 prediction files are deleted at the end of Step 1 (but the master file is **not** deleted). If you want to keep these files, you can use `--keep-l0`.
+By default, both the variant list and level 0 prediction files are deleted at the end of Step 1 (but the master file is **not** deleted). If you want to keep these files, you can use `--keep-l0`.
 
 ```
 ls /src/test/fit_bin_l1*
