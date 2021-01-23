@@ -100,7 +100,7 @@ ls /src/test/fit_bin_parallel_job*l0*
 
 ### Stage 3 `--run-l1`
 
-We now run the level 1 models where we specify the master file which will be used to retrieve the files containing the level 0 predictions. *Note that the genotype file still has to be specified*
+We now run the level 1 models where we specify the master file which will be used to retrieve the files containing the level 0 predictions. *Note that the full genotype file has to be specified*
 
 ```
 $base_command \
