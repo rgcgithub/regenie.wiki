@@ -9,9 +9,12 @@ The implementation proceeds in 3 stages:
  * Stage 3 : use `--run-l1` to finish the whole genome regression step using all of the resulting level 0 predictions
 
 Below is an overview of how to works
-[[https://github.com/rgcgithub/regenie/blob/master/docs/docs/img/Regenie_parallel_L0.svg|alt=overview|caption=Example text]]
 
-We will start from the following command in all stages where we will use 4 jobs to run level 0.
+[[https://github.com/rgcgithub/regenie/blob/master/docs/docs/img/Regenie_parallel_L0.svg|alt=overview]]
+
+
+
+In this tutorial, we will start from the following command in all stages where we will use 4 jobs to run level 0.
 ```
 njobs=4
 base_command="regenie \
