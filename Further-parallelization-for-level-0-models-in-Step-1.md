@@ -127,3 +127,9 @@ ls /src/test/fit_bin_l1*
 /src/test/fit_bin_l1.log  
 /src/test/fit_bin_l1_pred.list
 ```
+
+***
+
+A summary of the inputs/outputs at each stage is shown in the table below. *Note that at all stages, the same phenotype file (and phenotypes) must be used as input*
+
+[[https://github.com/rgcgithub/regenie/blob/master/docs/docs/img/Regenie_parallel_L0_table.png|alt=overview_table]]
