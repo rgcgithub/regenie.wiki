@@ -14,7 +14,7 @@ Below is an overview of how to works
 
 
 This tutorial gives an example of this feature using data in the `example/` folder of the **regenie** source directory. The dataset has 2 binary phenotypes which will both be analyzed in **regenie**. We will start from the following command in all stages, and we will use 4 jobs to run level 0.
-```console
+```
 > njobs=4
 > base_command="regenie \
     --step 1 \
@@ -34,7 +34,7 @@ We only specify a file prefix `/src/test/fit_bin_parallel`, which will be used t
 In practice, <img src="https://latex.codecogs.com/gif.latex?K"/> can be determined based on how many machines are available to the user (note that it cannot be greater than the total number of genotype blocks; if greater, it will be set to the number of genotype blocks).
 
 Note in this example, we specify variants in the genotype file to ignore for Step 1 (using `--exclude`; this is optional).
-```console
+```
 > $base_command \
     --bed /src/example/example \
     --exclude /src/example/snplist_rm.txt \
@@ -78,7 +78,7 @@ As for the genotype file, you can either copy the full genotype file on each mac
 
 In our example, we will use a for loop to illustrate how it can be setup (i.e. after the appropriate files have been transferred on each machine). We specify both the master file as well as the job number (in 1-<img src="https://latex.codecogs.com/gif.latex?K"/>) in the **regenie** command. *Note that we don't use `--exclude` anymore since a variant list is provided for each job*
 
-```console
+```
 > for job in $(seq 1 $njobs); do
 
     $base_command \
@@ -108,7 +108,7 @@ This will create 4 sets of files (separate for each trait) which contain the lev
 
 We now run the level 1 models where we specify the master file which will be used to retrieve the files containing the level 0 predictions. *Note that the full genotype file has to be specified (including --exclude/--extract if it was used in Stage 1)*
 
-```console
+```
 > $base_command \
     --bed /src/example/example \
     --exclude /src/example/snplist_rm.txt \
