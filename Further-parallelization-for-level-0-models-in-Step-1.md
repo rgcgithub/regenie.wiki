@@ -10,7 +10,11 @@ The implementation proceeds in 3 stages:
 
 Below is an overview of how to works
 
+***
+
 [[https://github.com/rgcgithub/regenie/blob/master/docs/docs/img/Regenie_parallel_L0.svg|alt=overview]]
+
+***
 
 
 This tutorial gives an example of this feature using data in the `example/` folder of the **regenie** source directory. The dataset has 2 binary phenotypes which will both be analyzed in **regenie**. We will start from the following command in all stages, and we will use 4 jobs to run level 0.
