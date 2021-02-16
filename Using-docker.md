@@ -28,7 +28,7 @@ Alternatively, you can pull the image from the Github repository. You will first
 
 Once you have the token which we assume is saved in the file 'GH_TOKEN.txt', you can authenticate using
 ```
-cat GH_TOKEN.txt | docker login ghcr.io -u USERNAME --password-stdin
+cat GH_TOKEN.txt | docker login https://docker.pkg.github.com -u USERNAME --password-stdin
 ```
 where `USERNAME` corresponds to your GitHub username.
 
