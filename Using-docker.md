@@ -8,7 +8,7 @@ First, you need to install docker on your computing system. Here are some guides
 
 ## Building image using DockerFile
 
-Once you have docker installed and running, you can easily build the image using the script in the Github repository `scripts/regenie_docker.sh`.
+Once you have docker installed and running, you can easily build the image using the script in the Github repository [`scripts/regenie_docker.sh`](https://github.com/rgcgithub/regenie/blob/master/scripts/regenie_docker.sh).
 
 ```
 chmod u+x scripts/regenie_docker.sh # this may be needed first
