@@ -55,15 +55,15 @@ where <host_path> is the folder (use absolute path) on the machine which is moun
 For example, a command running Regenie step 1 is:
 ```
 docker run -v /src/regenie/:/docker/ regenie:v3.0.1.gz regenie \
---step 1 \
---bed /docker/example/example \
---exclude /docker/example/snplist_rm.txt \
---covarFile /docker/example/covariates.txt \
---phenoFile /docker/example/phenotype_bin.txt \
---remove /docker/example/fid_iid_to_remove.txt \
---bsize 100 \
---bt \
---lowmem \
---out /docker/test/fit_bin_out
+  --step 1 \
+  --bed /docker/example/example \
+  --exclude /docker/example/snplist_rm.txt \
+  --covarFile /docker/example/covariates.txt \
+  --phenoFile /docker/example/phenotype_bin.txt \
+  --remove /docker/example/fid_iid_to_remove.txt \
+  --bsize 100 \
+  --bt \
+  --lowmem \
+  --out /docker/test/fit_bin_out
 ```
 This will output files from Step 1 of Regenie with prefix `/src/regenie/test/fit_bin_out*`
