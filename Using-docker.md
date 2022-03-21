@@ -12,8 +12,8 @@ Once you have docker installed and running, you can easily build the image using
 
 ```
 chmod u+x scripts/regenie_docker.sh # this may be needed first
-
 scripts/regenie_docker.sh --help # to see all the options
+
 scripts/regenie_docker.sh --build # generate docker image
 scripts/regenie_docker.sh --build --with-mkl # generate image compiling with Intel MKL
 ```
