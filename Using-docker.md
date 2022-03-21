@@ -8,16 +8,17 @@ First, you need to install docker on your computing system. Here are some guides
 
 ## Building image using DockerFile
 
-Once you have docker installed and running, you can use the following command to build the image which uses the DockerFiles in the Github repository.
+Once you have docker installed and running, you can easily build the image using the script in the Github repository `scripts/regenie_docker.sh`.
 
 ```
-cd /src/
-git clone https://github.com/rgcgithub/regenie
-cd regenie
-make docker-build ## Add 'HAS_BOOST_IOSTREAM=1' and/or 'STATIC=1 MKLROOT=/root/' to compile with Boost Iostream/Intel MKL
+chmod u+x scripts/regenie_docker.sh # this may be needed first
+
+scripts/regenie_docker.sh --help # to see all the options
+scripts/regenie_docker.sh --build # generate docker image
+scripts/regenie_docker.sh --build --with-mkl # generate image compiling with Intel MKL
 ```
 
-This will build the Regenie docker image and you can check the list of available images using
+You can check the list of available images using
 ```
 docker image ls
 ```
@@ -34,25 +35,26 @@ where `USERNAME` corresponds to your GitHub username.
 
 Finally, you can pull the image (located [here](https://github.com/rgcgithub?tab=packages&repo_name=regenie)) using for example
 ```
-docker pull docker.pkg.github.com/rgcgithub/regenie/regenie:v1.0.6.7.gz
+docker pull ghcr.io/rgcgithub/regenie/regenie:v3.0.1.gz
 ```
 
 # Running example commands
 
-Sample regenie commands are included in the script 'test/test_docker.sh' in the Regenie source directory. To run these, you can use
+Sample commands are included in the script 'test/test_docker.sh' in the Regenie source directory. 
+To run these, you can use
 ```
-make docker-test ## Add 'HAS_BOOST_IOSTREAM=1' and/or 'STATIC=1 MKLROOT=/root/' if compiled with Boost Iostream/Intel MKL
+scripts/regenie_docker.sh --test ## Add --with-bio if the image was compiled with Boost Iostream library
 ```
 
 If no issues are encountered, you should see a template command for running Regenie with docker at the end
 ```
-docker run -v <host_path>:<mount_path> regenie:v1.0.6.7.gz regenie <command_options>
+docker run -v <host_path>:<mount_path> regenie:v3.0.1.gz regenie <command_options>
 ```
 where <host_path> is the folder (use absolute path) on the machine which is mounted to the docker container (multiple mount points can be used) and <mount_path> is the folder where it is mounted in the container.
 
 For example, a command running Regenie step 1 is:
 ```
-docker run -v /src/regenie/:/docker/ regenie:v1.0.6.7.gz regenie \
+docker run -v /src/regenie/:/docker/ regenie:v3.0.1.gz regenie \
 --step 1 \
 --bed /docker/example/example \
 --exclude /docker/example/snplist_rm.txt \
