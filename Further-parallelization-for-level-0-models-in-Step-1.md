@@ -132,6 +132,8 @@ By default, both the variant list and level 0 prediction files are deleted at th
 /src/test/fit_bin_l1_pred.list
 ```
 
+To further speed up this step, you can add option `--l1-phenoList` (e.g. `--l1-phenoList Height,BMI,LDL`) to run the level 1 models only for a subset of the phenotypes when using `--run-l1` (available in version 3.1). This can be very useful for binary traits where you can split the level 1 ridge logistic regressions across groups of traits. If you are using this option on a shared file system, you need to use a different output prefix (in `--out`) for each level 1 run to avoid the 'pred_list' output files getting overwritten. Also, if you were using `--phenoCol/--phenoColList`, you should retain these options to ensure the correct set of samples are used in the level 1 runs.
+
 ***
 
 A summary of the inputs/outputs at each stage is shown in the table below. *Note that at all stages, the same phenotype file (and phenotypes) must be used as input*
